@@ -52,6 +52,16 @@ export function createApp() {
     next();
   });
 
+  app.get('/', (_req, res) => {
+    res.status(200).json({
+      success: true,
+      service: 'spendwise-backend',
+      status: 'running',
+      health: '/health',
+      apiBase: '/api/v1',
+    });
+  });
+
   app.get('/health', (_req, res) => {
     res.status(200).json({
       success: true,
