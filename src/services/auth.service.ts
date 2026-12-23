@@ -130,7 +130,6 @@ export async function registerUser(
   return {
     ...tokens,
     user: toPublicUser(user),
-    ...(env.NODE_ENV !== 'production' ? { verificationTokenPreview: rawVerificationToken } : {}),
   };
 }
 
@@ -272,7 +271,7 @@ export async function resendVerificationEmail(
     html: `<p>Click <a href="${verifyUrl}">here</a> to verify your SpendWise email address.</p>`,
   });
 
-  return env.NODE_ENV !== 'production' ? { verificationTokenPreview: rawToken } : {};
+  return {};
 }
 
 export async function requestPasswordReset(
@@ -297,7 +296,7 @@ export async function requestPasswordReset(
     html: `<p>You requested a password reset. Click <a href="${resetUrl}">here</a> to set a new password (valid for 1 hour).</p>`,
   });
 
-  return env.NODE_ENV !== 'production' ? { resetTokenPreview: rawToken } : {};
+  return env.NODE_ENV === 'test' ? { resetTokenPreview: rawToken } : {};
 }
 
 export async function resetPasswordWithToken(rawToken: string, newPassword: string): Promise<void> {

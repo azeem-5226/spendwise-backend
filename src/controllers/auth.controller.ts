@@ -65,9 +65,6 @@ export async function register(req: Request, res: Response, next: NextFunction):
         accessToken: result.accessToken,
         csrfToken: result.csrfToken,
         user: result.user,
-        ...(result.verificationTokenPreview
-          ? { verificationTokenPreview: result.verificationTokenPreview }
-          : {}),
       },
     });
   } catch (error) {
