@@ -1,4 +1,4 @@
-import mongoose, { Document, Schema, Types } from 'mongoose';
+import mongoose, { Document, Model, Schema, Types } from 'mongoose';
 
 export interface ISavingsContribution {
   amountPaise: number;
@@ -94,5 +94,6 @@ const savingsGoalSchema = new Schema<ISavingsGoal>(
 
 savingsGoalSchema.index({ userId: 1, status: 1, createdAt: -1 });
 
-export const SavingsGoal =
-  mongoose.models.SavingsGoal || mongoose.model<ISavingsGoal>('SavingsGoal', savingsGoalSchema);
+export const SavingsGoal: Model<ISavingsGoal> =
+  (mongoose.models.SavingsGoal as Model<ISavingsGoal>) ||
+  mongoose.model<ISavingsGoal>('SavingsGoal', savingsGoalSchema);

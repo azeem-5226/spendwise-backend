@@ -1,4 +1,4 @@
-import mongoose, { Document, Schema, Types } from 'mongoose';
+import mongoose, { Document, Model, Schema, Types } from 'mongoose';
 
 export type TransactionType = 'expense' | 'income';
 export type PaymentMethod =
@@ -168,5 +168,6 @@ transactionSchema.index(
   }
 );
 
-export const Transaction =
-  mongoose.models.Transaction || mongoose.model<ITransaction>('Transaction', transactionSchema);
+export const Transaction: Model<ITransaction> =
+  (mongoose.models.Transaction as Model<ITransaction>) ||
+  mongoose.model<ITransaction>('Transaction', transactionSchema);

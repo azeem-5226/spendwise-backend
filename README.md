@@ -25,7 +25,7 @@ Copy `.env.example` to `.env` and configure:
 
 ```env
 PORT=5000
-MONGODB_URI=mongodb+srv://...
+MONGODB_URI=mongodb://127.0.0.1:27017/spendwise
 JWT_ACCESS_SECRET=<32+ char random secret>
 JWT_REFRESH_SECRET=<32+ char random secret>
 FRONTEND_URL=http://localhost:5173

@@ -1,4 +1,4 @@
-import mongoose, { Document, Schema, Types } from 'mongoose';
+import mongoose, { Document, Model, Schema, Types } from 'mongoose';
 
 export interface ICategoryLimit {
   category: string;
@@ -92,4 +92,5 @@ const budgetSchema = new Schema<IBudget>(
 
 budgetSchema.index({ userId: 1, year: 1, month: 1 }, { unique: true });
 
-export const Budget = mongoose.models.Budget || mongoose.model<IBudget>('Budget', budgetSchema);
+export const Budget: Model<IBudget> =
+  (mongoose.models.Budget as Model<IBudget>) || mongoose.model<IBudget>('Budget', budgetSchema);

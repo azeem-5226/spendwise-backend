@@ -1,4 +1,4 @@
-import mongoose, { Document, Schema, Types } from 'mongoose';
+import mongoose, { Document, Model, Schema, Types } from 'mongoose';
 
 export type NotificationType =
   | 'budget_alert'
@@ -77,5 +77,6 @@ notificationSchema.index(
   }
 );
 
-export const Notification =
-  mongoose.models.Notification || mongoose.model<INotification>('Notification', notificationSchema);
+export const Notification: Model<INotification> =
+  (mongoose.models.Notification as Model<INotification>) ||
+  mongoose.model<INotification>('Notification', notificationSchema);

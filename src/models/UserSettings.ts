@@ -1,4 +1,4 @@
-import mongoose, { Document, Schema, Types } from 'mongoose';
+import mongoose, { Document, Model, Schema, Types } from 'mongoose';
 
 export type SupportedCurrency = 'INR' | 'USD' | 'EUR' | 'GBP' | 'AED' | 'SGD';
 export type ThemePreference = 'light' | 'dark' | 'system';
@@ -63,5 +63,6 @@ const userSettingsSchema = new Schema<IUserSettings>(
   }
 );
 
-export const UserSettings =
-  mongoose.models.UserSettings || mongoose.model<IUserSettings>('UserSettings', userSettingsSchema);
+export const UserSettings: Model<IUserSettings> =
+  (mongoose.models.UserSettings as Model<IUserSettings>) ||
+  mongoose.model<IUserSettings>('UserSettings', userSettingsSchema);

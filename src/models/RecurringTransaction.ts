@@ -1,4 +1,4 @@
-import mongoose, { Document, Schema, Types } from 'mongoose';
+import mongoose, { Document, Model, Schema, Types } from 'mongoose';
 import { PaymentMethod, TransactionType } from './Transaction';
 
 export type RecurrenceFrequency = 'daily' | 'weekly' | 'monthly';
@@ -111,6 +111,6 @@ const recurringTransactionSchema = new Schema<IRecurringTransaction>(
 recurringTransactionSchema.index({ status: 1, nextPaymentDate: 1 });
 recurringTransactionSchema.index({ userId: 1, status: 1 });
 
-export const RecurringTransaction =
-  mongoose.models.RecurringTransaction ||
+export const RecurringTransaction: Model<IRecurringTransaction> =
+  (mongoose.models.RecurringTransaction as Model<IRecurringTransaction>) ||
   mongoose.model<IRecurringTransaction>('RecurringTransaction', recurringTransactionSchema);

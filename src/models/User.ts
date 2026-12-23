@@ -1,4 +1,4 @@
-import mongoose, { Document, Schema } from 'mongoose';
+import mongoose, { Document, Model, Schema } from 'mongoose';
 
 export interface IUser extends Document {
   fullName: string;
@@ -78,4 +78,5 @@ const userSchema = new Schema<IUser>(
 
 userSchema.index({ createdAt: -1 });
 
-export const User = mongoose.models.User || mongoose.model<IUser>('User', userSchema);
+export const User: Model<IUser> =
+  (mongoose.models.User as Model<IUser>) || mongoose.model<IUser>('User', userSchema);

@@ -1,4 +1,4 @@
-import mongoose, { Document, Schema, Types } from 'mongoose';
+import mongoose, { Document, Model, Schema, Types } from 'mongoose';
 
 export type CategoryType = 'expense' | 'income';
 
@@ -77,4 +77,6 @@ categorySchema.pre('validate', function (next) {
 
 categorySchema.index({ userId: 1, type: 1, nameLower: 1 }, { unique: true });
 
-export const Category = mongoose.models.Category || mongoose.model<ICategory>('Category', categorySchema);
+export const Category: Model<ICategory> =
+  (mongoose.models.Category as Model<ICategory>) ||
+  mongoose.model<ICategory>('Category', categorySchema);
