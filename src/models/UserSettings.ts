@@ -63,6 +63,5 @@ const userSettingsSchema = new Schema<IUserSettings>(
   }
 );
 
-userSettingsSchema.index({ userId: 1 }, { unique: true });
-
-export const UserSettings = mongoose.model<IUserSettings>('UserSettings', userSettingsSchema);
+export const UserSettings =
+  mongoose.models.UserSettings || mongoose.model<IUserSettings>('UserSettings', userSettingsSchema);

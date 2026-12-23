@@ -92,4 +92,4 @@ const budgetSchema = new Schema<IBudget>(
 
 budgetSchema.index({ userId: 1, year: 1, month: 1 }, { unique: true });
 
-export const Budget = mongoose.model<IBudget>('Budget', budgetSchema);
+export const Budget = mongoose.models.Budget || mongoose.model<IBudget>('Budget', budgetSchema);

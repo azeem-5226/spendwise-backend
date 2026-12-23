@@ -168,4 +168,5 @@ transactionSchema.index(
   }
 );
 
-export const Transaction = mongoose.model<ITransaction>('Transaction', transactionSchema);
+export const Transaction =
+  mongoose.models.Transaction || mongoose.model<ITransaction>('Transaction', transactionSchema);

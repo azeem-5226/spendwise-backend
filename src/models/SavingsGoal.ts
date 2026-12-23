@@ -94,4 +94,5 @@ const savingsGoalSchema = new Schema<ISavingsGoal>(
 
 savingsGoalSchema.index({ userId: 1, status: 1, createdAt: -1 });
 
-export const SavingsGoal = mongoose.model<ISavingsGoal>('SavingsGoal', savingsGoalSchema);
+export const SavingsGoal =
+  mongoose.models.SavingsGoal || mongoose.model<ISavingsGoal>('SavingsGoal', savingsGoalSchema);

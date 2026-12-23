@@ -111,7 +111,6 @@ const recurringTransactionSchema = new Schema<IRecurringTransaction>(
 recurringTransactionSchema.index({ status: 1, nextPaymentDate: 1 });
 recurringTransactionSchema.index({ userId: 1, status: 1 });
 
-export const RecurringTransaction = mongoose.model<IRecurringTransaction>(
-  'RecurringTransaction',
-  recurringTransactionSchema
-);
+export const RecurringTransaction =
+  mongoose.models.RecurringTransaction ||
+  mongoose.model<IRecurringTransaction>('RecurringTransaction', recurringTransactionSchema);

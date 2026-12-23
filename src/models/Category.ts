@@ -77,4 +77,4 @@ categorySchema.pre('validate', function (next) {
 
 categorySchema.index({ userId: 1, type: 1, nameLower: 1 }, { unique: true });
 
-export const Category = mongoose.model<ICategory>('Category', categorySchema);
+export const Category = mongoose.models.Category || mongoose.model<ICategory>('Category', categorySchema);
